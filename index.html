@@ -1,0 +1,1873 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The 4-Pillar Deck — Alchemist Tabletop RPG</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cinzel & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            display: ['Cinzel', 'Georgia', 'serif'],
+          },
+          colors: {
+            obsidian: {
+              950: '#07090e',
+              900: '#0c1018',
+              850: '#121824',
+              800: '#192132',
+            },
+            brass: {
+              300: '#f5d076',
+              400: '#e2b14c',
+              500: '#c59233',
+              600: '#94681c',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* =========================================================================
+       DARK-FANTASY ALCHEMIST TABLETOP AESTHETIC & TEXTURES
+       ========================================================================= */
+    :root {
+      --gold-border: rgba(212, 169, 85, 0.34);
+      --gold-glow: rgba(226, 177, 76, 0.16);
+    }
+
+    body {
+      background-color: #07090e;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(197, 146, 51, 0.14) 0%, transparent 65%),
+        radial-gradient(circle at 15% 40%, rgba(16, 185, 129, 0.05) 0%, transparent 45%),
+        radial-gradient(circle at 85% 40%, rgba(168, 85, 247, 0.06) 0%, transparent 45%),
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.01) 0px, rgba(255, 255, 255, 0.01) 1px, transparent 1px, transparent 10px);
+      color: #f3efe6;
+      overflow-x: hidden;
+    }
+
+    /* Ornate Tabletop Frame with Antique Brass Filigree */
+    .tabletop-panel {
+      background: linear-gradient(180deg, rgba(18, 24, 36, 0.94) 0%, rgba(11, 15, 23, 0.97) 100%);
+      border: 1px solid rgba(212, 169, 85, 0.28);
+      box-shadow:
+        0 14px 36px -10px rgba(0, 0, 0, 0.78),
+        inset 0 1px 0 0 rgba(245, 208, 118, 0.14);
+    }
+
+    /* Felt Card Table Surface */
+    .felt-arena {
+      background:
+        radial-gradient(ellipse at 50% 35%, rgba(25, 39, 44, 0.65) 0%, rgba(9, 13, 20, 0.92) 80%),
+        repeating-radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.012) 0, rgba(255, 255, 255, 0.012) 1px, transparent 1px, transparent 5px);
+      border: 1px solid rgba(212, 169, 85, 0.32);
+      box-shadow:
+        inset 0 0 60px rgba(0, 0, 0, 0.85),
+        0 20px 45px -15px rgba(0, 0, 0, 0.85);
+    }
+
+    /* Collectible RPG Playing Card */
+    .rpg-card {
+      position: relative;
+      background: linear-gradient(165deg, #1b2232 0%, #101521 55%, #0a0d15 100%);
+      border: 1.5px solid var(--card-border, rgba(212, 169, 85, 0.4));
+      box-shadow:
+        0 12px 26px -6px rgba(0, 0, 0, 0.75),
+        0 0 22px -6px var(--card-glow, transparent),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+
+    .rpg-card::before {
+      content: '';
+      position: absolute;
+      inset: 5px;
+      border-radius: 0.75rem;
+      border: 1px solid rgba(245, 208, 118, 0.14);
+      pointer-events: none;
+    }
+
+    .rpg-card:hover {
+      transform: translateY(-7px) rotate(-0.6deg) scale(1.015);
+      box-shadow:
+        0 22px 38px -8px rgba(0, 0, 0, 0.88),
+        0 0 32px -4px var(--card-glow, rgba(226, 177, 76, 0.35)),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      z-index: 20;
+    }
+
+    /* Desktop Hand Fanning Effect */
+    @media (min-width: 768px) {
+      .hand-fan-0 { transform: rotate(-1.5deg) translateY(4px); }
+      .hand-fan-1 { transform: rotate(0deg) translateY(-4px); }
+      .hand-fan-2 { transform: rotate(1.5deg) translateY(4px); }
+      .hand-fan-0:hover, .hand-fan-1:hover, .hand-fan-2:hover {
+        transform: translateY(-10px) rotate(0deg) scale(1.025);
+      }
+    }
+
+    /* Card Dealing Entrance Animation */
+    @keyframes dealCard {
+      0% {
+        opacity: 0;
+        transform: translateY(34px) scale(0.88) rotate(-4deg);
+      }
+      100% {
+        opacity: 1;
+      }
+    }
+
+    .deal-anim {
+      animation: dealCard 0.42s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    }
+
+    /* Glowing Mana Crystal Gem */
+    .mana-gem {
+      filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.75));
+    }
+
+    /* Floating +XP Animation */
+    @keyframes floatXP {
+      0% {
+        opacity: 0;
+        transform: translateY(6px) scale(0.85);
+      }
+      18% {
+        opacity: 1;
+        transform: translateY(-8px) scale(1.08);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-64px) scale(1);
+      }
+    }
+
+    .xp-floater {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95), 0 0 18px currentColor;
+      animation: floatXP 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* 3D Dice Tumbling Animation */
+    .dice-stage {
+      perspective: 600px;
+    }
+    .dice-cube {
+      width: 74px;
+      height: 74px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+    }
+    @keyframes tumble3D {
+      0%   { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1.08); }
+      25%  { transform: rotateX(190deg) rotateY(110deg) rotateZ(45deg) scale(1.15); }
+      50%  { transform: rotateX(340deg) rotateY(260deg) rotateZ(130deg) scale(1.1); }
+      75%  { transform: rotateX(510deg) rotateY(390deg) rotateZ(240deg) scale(1.15); }
+      100% { transform: rotateX(720deg) rotateY(540deg) rotateZ(360deg) scale(1); }
+    }
+    .dice-tumbling {
+      animation: tumble3D 0.65s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    /* Fatigue Debuff Pulse */
+    @keyframes fatiguePulse {
+      0%, 100% { opacity: 0.88; box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.25); }
+      50% { opacity: 1; box-shadow: 0 0 12px 1px rgba(245, 158, 11, 0.4); }
+    }
+    .fatigue-badge {
+      animation: fatiguePulse 2.4s ease-in-out infinite;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0a0d14; }
+    ::-webkit-scrollbar-thumb { background: #2c3548; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #c59233; }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- Particle / Confetti Celebration Canvas -->
+  <canvas id="celebration-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- Toast Notification Banner -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Main Tabletop Container -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- =====================================================================
+         CHARACTER HEADER BANNER: Level Crest, Rank Title, Total XP, & Amulet
+         ===================================================================== -->
+    <header class="tabletop-panel rounded-2xl p-5 sm:p-6 relative overflow-hidden">
+      <!-- Subtle brass corner accents -->
+      <div class="absolute top-0 left-0 w-16 h-16 border-t-2 border-l-2 border-brass-400/40 rounded-tl-2xl pointer-events-none"></div>
+      <div class="absolute top-0 right-0 w-16 h-16 border-t-2 border-r-2 border-brass-400/40 rounded-tr-2xl pointer-events-none"></div>
+
+      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-5">
+
+        <!-- Left: Heraldic Level Shield & Character Rank -->
+        <div class="flex items-center gap-4">
+          <div class="relative flex-shrink-0 w-16 h-18 flex items-center justify-center">
+            <!-- Ornate SVG Shield Crest -->
+            <svg viewBox="0 0 80 92" class="w-16 h-18 drop-shadow-[0_4px_14px_rgba(226,177,76,0.3)]">
+              <defs>
+                <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#292116"/>
+                  <stop offset="50%" stop-color="#151923"/>
+                  <stop offset="100%" stop-color="#0b0e14"/>
+                </linearGradient>
+                <linearGradient id="goldRim" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f5d076"/>
+                  <stop offset="50%" stop-color="#c59233"/>
+                  <stop offset="100%" stop-color="#8c6018"/>
+                </linearGradient>
+              </defs>
+              <path d="M40 4 L74 16 V44 C74 66 58 80 40 88 C22 80 6 66 6 44 V16 Z" fill="url(#shieldGrad)" stroke="url(#goldRim)" stroke-width="3"/>
+              <path d="M40 10 L68 20 V43 C68 62 54 74 40 81 C26 74 12 62 12 43 V20 Z" fill="none" stroke="#f5d076" stroke-opacity="0.25" stroke-width="1"/>
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center pt-0.5">
+              <span class="text-[9px] uppercase tracking-widest font-bold text-brass-300/80">LVL</span>
+              <span id="char-level" class="font-display text-2xl sm:text-3xl font-black text-brass-300 leading-none">1</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <h1 class="font-display text-xl sm:text-2xl font-extrabold tracking-wide text-amber-50">The 4-Pillar Deck</h1>
+              <span id="char-rank-title" class="text-xs font-bold px-3 py-0.5 rounded-full bg-amber-500/15 text-brass-300 border border-brass-400/40 shadow-inner">
+                Novice Wanderer
+              </span>
+            </div>
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-300 mt-1.5">
+              <span>
+                Ascension Goal: <strong id="level-threshold-display" class="text-brass-300">100 XP</strong> in <span class="underline decoration-brass-500/60">all 4 pillars</span>
+              </span>
+              <span class="text-slate-600 hidden sm:inline">•</span>
+              <span>
+                Total Mastery: <strong id="total-xp-display" class="text-amber-200">0 XP</strong>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center: Glowing "Balanced Day +25% XP" Amulet -->
+        <div id="balanced-amulet-box" class="flex flex-col sm:flex-row items-start sm:items-center gap-3.5 bg-obsidian-950/85 border border-brass-500/30 rounded-xl px-4 py-3 shadow-inner transition-all">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-display font-bold uppercase tracking-wider text-brass-300">Balanced Day Amulet</span>
+              <span id="combo-status-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-800/90 text-slate-400 border border-slate-700">
+                0/4 Runes Lit
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-0.5">
+              Complete 1 quest per pillar today to ignite <span class="text-amber-300 font-semibold">+25% Bonus XP</span>.
+            </p>
+          </div>
+
+          <!-- 4 Individual Pillar Runes -->
+          <div id="daily-combo-pips" class="flex items-center gap-2">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Right: Table Controls (Sound Toggle, Loot Chest, System) -->
+        <div class="flex items-center gap-2 self-end xl:self-center">
+          <button onclick="toggleSound()" id="sound-toggle-btn" class="px-3 py-2 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 text-slate-200 text-xs font-semibold border border-brass-500/25 hover:border-brass-400/50 transition flex items-center gap-1.5" title="Toggle Tabletop Sound Effects">
+            <span id="sound-icon-slot"></span>
+            <span class="hidden sm:inline" id="sound-label">SFX On</span>
+          </button>
+
+          <button onclick="openLootModal(false)" class="px-3 py-2 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 text-amber-200 text-xs font-semibold border border-brass-500/35 hover:border-brass-400/60 transition flex items-center gap-1.5" title="Open 1d6 Boss Loot Chest & Log">
+            <svg class="w-4 h-4 text-brass-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"/>
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+              <line x1="12" y1="22.08" x2="12" y2="12"/>
+            </svg>
+            <span>Loot (<span id="loot-count-badge">0</span>)</span>
+          </button>
+
+          <button onclick="openSettingsModal()" class="px-3 py-2 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 text-slate-300 text-xs font-semibold border border-slate-700/80 hover:border-brass-400/40 transition flex items-center gap-1.5" title="Backup, Restore, or Reset">
+            <svg class="w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+            <span class="hidden sm:inline">System</span>
+          </button>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- =====================================================================
+         SECTION 1: THE FOUR LIFE PILLARS (Crests, XP Bars & Fatigue Debuff)
+         ===================================================================== -->
+    <section aria-label="Four Life Pillars">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="pillars-grid">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 2: CENTERPIECE FELT TABLE — HAND OF 3 DECISION ENGINE
+         ===================================================================== -->
+    <section class="felt-arena rounded-2xl p-5 sm:p-7 relative overflow-hidden">
+      <!-- Subtle brass corner filigree -->
+      <div class="absolute bottom-0 left-0 w-14 h-14 border-b-2 border-l-2 border-brass-400/30 rounded-bl-2xl pointer-events-none"></div>
+      <div class="absolute bottom-0 right-0 w-14 h-14 border-b-2 border-r-2 border-brass-400/30 rounded-br-2xl pointer-events-none"></div>
+
+      <!-- Table Controls Header -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-brass-500/20">
+        <div>
+          <div class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-brass-400 shadow-[0_0_10px_#e2b14c]"></span>
+            <h2 class="font-display text-lg sm:text-xl font-extrabold tracking-wide text-amber-50">
+              The Alchemist's Table — Hand of 3
+            </h2>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-300/80 mt-0.5">
+            Attune your current energy pool, draw 3 fate-matched cards, and conquer just one.
+          </p>
+        </div>
+
+        <!-- Energy Pool Selector + Draw Controls -->
+        <div class="flex flex-wrap items-center gap-3">
+          <!-- Energy Pool Selector -->
+          <div class="bg-obsidian-950/90 p-1.5 rounded-xl border border-brass-500/25 flex items-center gap-1" role="group" aria-label="Current Energy Pool">
+            <button onclick="setEnergyLevel(1)" id="energy-btn-1" class="energy-btn px-3 py-2 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-rose-400"></span>
+              <span>Low (1 AP)</span>
+            </button>
+            <button onclick="setEnergyLevel(2)" id="energy-btn-2" class="energy-btn px-3 py-2 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+              <span>Med (2 AP)</span>
+            </button>
+            <button onclick="setEnergyLevel(3)" id="energy-btn-3" class="energy-btn px-3 py-2 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span>High (3 AP)</span>
+            </button>
+          </div>
+
+          <!-- Prioritize Lowest Pillar Toggle -->
+          <label class="flex items-center gap-2 bg-obsidian-950/80 border border-slate-800 px-3 py-2 rounded-xl cursor-pointer select-none hover:border-brass-500/40 transition">
+            <input type="checkbox" id="prioritize-lowest-toggle" checked onchange="togglePrioritizeLowest(this.checked)" class="rounded bg-slate-800 border-slate-600 text-amber-500 focus:ring-amber-500/40">
+            <span class="text-xs font-medium text-slate-300">Seek Lowest Pillar</span>
+          </label>
+
+          <!-- Draw / Reroll Hand Button -->
+          <button onclick="drawHandOfThree()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-brass-400 via-amber-400 to-amber-500 hover:from-brass-300 hover:to-amber-400 text-obsidian-950 font-display font-extrabold text-xs sm:text-sm tracking-wide shadow-[0_6px_20px_rgba(226,177,76,0.32)] transition transform active:scale-95 flex items-center gap-2">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <rect x="3" y="4" width="13" height="17" rx="2"/><path d="M8 2h11a2 2 0 0 1 2 2v15"/>
+            </svg>
+            <span id="draw-btn-label">Draw Hand of 3</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Active Hand Showcase Area -->
+      <div class="mt-6">
+        <div id="active-hand-container" class="grid grid-cols-1 md:grid-cols-3 gap-5 min-h-[245px] items-stretch">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 3: SCRIBE A NEW CARD & ACTIVE BOARD / FOG OF WAR VAULT
+         ===================================================================== -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+      <!-- Left Column (4 cols): Scribe / Edit Quest Card Form -->
+      <div class="lg:col-span-4 tabletop-panel rounded-2xl p-5 sm:p-6 h-fit">
+        <div class="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-brass-500/20">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-amber-500/15 border border-brass-400/35 flex items-center justify-center text-brass-300">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/>
+              </svg>
+            </div>
+            <div>
+              <h3 id="form-heading" class="font-display text-base font-bold text-amber-50">Scribe a Quest Card</h3>
+              <p class="text-[11px] text-slate-400">Rate by mental friction, not clock minutes.</p>
+            </div>
+          </div>
+          <button type="button" id="cancel-edit-btn" onclick="cancelEditQuest()" class="hidden text-xs font-semibold text-rose-300 hover:text-rose-200 underline">
+            Cancel Edit
+          </button>
+        </div>
+
+        <form id="add-quest-form" onsubmit="handleSaveQuest(event)" class="space-y-4">
+          <input type="hidden" id="edit-quest-id" value="">
+
+          <!-- Quest Title -->
+          <div>
+            <label for="quest-title" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Quest Title</label>
+            <input type="text" id="quest-title" required maxlength="90" placeholder="e.g., Clear inbox to zero, 20m kettlebell..."
+              class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-sm text-amber-50 placeholder-slate-500 focus:outline-none focus:border-brass-400/70 transition">
+          </div>
+
+          <!-- Optional Flavor / Note Text -->
+          <div>
+            <label for="quest-note" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+              Tactical Note / Flavor <span class="text-slate-500 font-normal normal-case">(Optional)</span>
+            </label>
+            <input type="text" id="quest-note" maxlength="110" placeholder="e.g., Put phone in another room first..."
+              class="w-full px-3.5 py-2 rounded-xl bg-obsidian-950 border border-slate-800 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-brass-400/70 transition">
+          </div>
+
+          <!-- Pillar Selection -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Pillar Alignment</label>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="cursor-pointer">
+                <input type="radio" name="quest-pillar" value="forge" checked class="peer sr-only">
+                <div class="px-3 py-2 rounded-xl bg-obsidian-950 border border-slate-800 peer-checked:border-amber-500 peer-checked:bg-amber-500/15 text-xs font-semibold text-slate-300 peer-checked:text-amber-300 flex items-center gap-2 transition">
+                  <span class="w-4 h-4 text-amber-400" id="form-icon-forge"></span> Forge
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="quest-pillar" value="vitality" class="peer sr-only">
+                <div class="px-3 py-2 rounded-xl bg-obsidian-950 border border-slate-800 peer-checked:border-emerald-500 peer-checked:bg-emerald-500/15 text-xs font-semibold text-slate-300 peer-checked:text-emerald-300 flex items-center gap-2 transition">
+                  <span class="w-4 h-4 text-emerald-400" id="form-icon-vitality"></span> Vitality
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="quest-pillar" value="aether" class="peer sr-only">
+                <div class="px-3 py-2 rounded-xl bg-obsidian-950 border border-slate-800 peer-checked:border-purple-500 peer-checked:bg-purple-500/15 text-xs font-semibold text-slate-300 peer-checked:text-purple-300 flex items-center gap-2 transition">
+                  <span class="w-4 h-4 text-purple-400" id="form-icon-aether"></span> Aether
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="quest-pillar" value="hearth" class="peer sr-only">
+                <div class="px-3 py-2 rounded-xl bg-obsidian-950 border border-slate-800 peer-checked:border-rose-500 peer-checked:bg-rose-500/15 text-xs font-semibold text-slate-300 peer-checked:text-rose-300 flex items-center gap-2 transition">
+                  <span class="w-4 h-4 text-rose-400" id="form-icon-hearth"></span> Hearth
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- AP Mana Cost -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">AP Mana Cost</label>
+            <div class="grid grid-cols-3 gap-2">
+              <label class="cursor-pointer">
+                <input type="radio" name="quest-ap" value="1" checked class="peer sr-only">
+                <div class="p-2 rounded-xl bg-obsidian-950 border border-slate-800 peer-checked:border-sky-400 peer-checked:bg-sky-500/15 text-center transition">
+                  <div class="text-xs font-bold text-sky-300">1 AP</div>
+                  <div class="text-[10px] text-slate-400">Cantrip · 15 XP</div>
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="quest-ap" value="2" class="peer sr-only">
+                <div class="p-2 rounded-xl bg-obsidian-950 border border-slate-800 peer-checked:border-amber-400 peer-checked:bg-amber-500/15 text-center transition">
+                  <div class="text-xs font-bold text-amber-300">2 AP</div>
+                  <div class="text-[10px] text-slate-400">Standard · 30 XP</div>
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="quest-ap" value="3" class="peer sr-only">
+                <div class="p-2 rounded-xl bg-obsidian-950 border border-slate-800 peer-checked:border-rose-400 peer-checked:bg-rose-500/15 text-center transition">
+                  <div class="text-xs font-bold text-rose-300">3 AP</div>
+                  <div class="text-[10px] text-amber-300 font-semibold">Boss · 50+Loot</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Zone Placement -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Deck Destination</label>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="cursor-pointer">
+                <input type="radio" name="quest-zone" value="board" checked class="peer sr-only">
+                <div class="px-3 py-2 rounded-xl bg-obsidian-950 border border-slate-800 peer-checked:border-emerald-500/70 peer-checked:bg-emerald-500/15 text-xs font-semibold text-slate-300 peer-checked:text-emerald-200 text-center transition">
+                  Active Quest Board
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="quest-zone" value="vault" class="peer sr-only">
+                <div class="px-3 py-2 rounded-xl bg-obsidian-950 border border-slate-800 peer-checked:border-slate-500 peer-checked:bg-slate-800 text-xs font-semibold text-slate-300 peer-checked:text-white text-center transition">
+                  Fog of War Vault
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <button type="submit" id="submit-quest-btn" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-brass-400 to-amber-500 hover:from-brass-300 hover:to-amber-400 text-obsidian-950 font-display font-extrabold text-xs sm:text-sm tracking-wide transition shadow-md flex items-center justify-center gap-2">
+            <span>+ Forge Card into Deck</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Right Column (8 cols): Active Quest Board & Fog of War Vault -->
+      <div class="lg:col-span-8 tabletop-panel rounded-2xl p-5 sm:p-6 flex flex-col">
+
+        <!-- Zone Tabs & Pillar Filters -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-brass-500/20">
+          <!-- Zone Switcher -->
+          <div class="flex items-center gap-1.5 bg-obsidian-950 p-1 rounded-xl border border-slate-800 w-fit">
+            <button onclick="switchZoneTab('board')" id="tab-board" class="px-3.5 py-2 rounded-lg text-xs font-bold transition flex items-center gap-2">
+              <span>Active Quest Board</span>
+              <span id="board-count-pill" class="px-1.5 py-0.5 text-[10px] rounded-full bg-slate-800">0</span>
+            </button>
+            <button onclick="switchZoneTab('vault')" id="tab-vault" class="px-3.5 py-2 rounded-lg text-xs font-bold transition flex items-center gap-2">
+              <span>Fog of War Vault</span>
+              <span id="vault-count-pill" class="px-1.5 py-0.5 text-[10px] rounded-full bg-slate-800">0</span>
+            </button>
+          </div>
+
+          <!-- Pillar Filter Pills -->
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <button onclick="setPillarFilter('all')" id="filter-all" class="filter-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold transition">All</button>
+            <button onclick="setPillarFilter('forge')" id="filter-forge" class="filter-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold transition">Forge</button>
+            <button onclick="setPillarFilter('vitality')" id="filter-vitality" class="filter-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold transition">Vitality</button>
+            <button onclick="setPillarFilter('aether')" id="filter-aether" class="filter-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold transition">Aether</button>
+            <button onclick="setPillarFilter('hearth')" id="filter-hearth" class="filter-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold transition">Hearth</button>
+          </div>
+        </div>
+
+        <!-- Guidance Banner -->
+        <div id="zone-guidance-banner" class="mt-3 px-3.5 py-2.5 rounded-xl bg-obsidian-950/80 border border-slate-800/90 text-xs text-slate-300/90 flex items-center justify-between gap-2">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Cards Grid -->
+        <div id="quest-list-container" class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3.5 max-h-[540px] overflow-y-auto pr-1">
+          <!-- Populated by JS -->
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
+  <!-- =======================================================================
+       MODAL 1: 3D ANIMATED 1D6 BOSS ENCOUNTER LOOT CHEST & TABLE
+       ======================================================================= -->
+  <div id="loot-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="tabletop-panel border-brass-400/50 rounded-2xl max-w-lg w-full p-6 shadow-2xl relative deal-anim">
+      <button onclick="closeLootModal()" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-obsidian-850 hover:bg-slate-800 text-slate-400 hover:text-white border border-slate-700 flex items-center justify-center transition">
+        ✕
+      </button>
+
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-11 h-11 rounded-xl bg-amber-500/20 border border-brass-400/50 flex items-center justify-center text-brass-300">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+            <path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>
+          </svg>
+        </div>
+        <div>
+          <h3 id="loot-modal-title" class="font-display text-lg font-extrabold text-brass-300">Boss Encounter Loot Chest</h3>
+          <p id="loot-modal-subtitle" class="text-xs text-slate-300">Cast the 1d6 Fate Die to claim a guilt-free reward.</p>
+        </div>
+      </div>
+
+      <!-- 3D Styled Dice Stage -->
+      <div class="felt-arena rounded-xl p-5 text-center mb-5">
+        <div class="dice-stage flex justify-center mb-3">
+          <div id="dice-display" class="dice-cube rounded-2xl bg-gradient-to-br from-brass-300 via-amber-500 to-amber-700 border-2 border-amber-200/80 text-obsidian-950 flex items-center justify-center text-3xl font-display font-black shadow-[0_10px_25px_rgba(245,158,11,0.4)]">
+            ?
+          </div>
+        </div>
+        <div id="rolled-reward-text" class="text-sm font-semibold text-amber-50 min-h-[24px] px-2">
+          Ready to cast the 1d6 reward die!
+        </div>
+        <button id="roll-dice-btn" onclick="rollLootDie()" class="mt-3.5 px-5 py-2.5 rounded-xl bg-gradient-to-r from-brass-400 to-amber-500 hover:from-brass-300 hover:to-amber-400 text-obsidian-950 font-display font-extrabold text-xs sm:text-sm tracking-wide transition shadow-lg inline-flex items-center gap-2">
+          <span>Cast 1d6 for Loot</span>
+        </button>
+      </div>
+
+      <!-- Editable Loot Table -->
+      <div class="mb-4">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-display font-bold uppercase tracking-wider text-brass-300">1d6 Reward Table (Customizable)</span>
+          <button onclick="saveCustomLootTable()" class="text-[11px] font-bold text-amber-300 hover:text-amber-200 underline">Save Table</button>
+        </div>
+        <div id="loot-table-inputs" class="space-y-2 text-xs">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Claimed Loot History -->
+      <div>
+        <span class="block text-xs font-display font-bold uppercase tracking-wider text-slate-400 mb-2">Treasury Log</span>
+        <div id="loot-history-list" class="max-h-28 overflow-y-auto space-y-1.5 bg-obsidian-950/80 border border-slate-800 rounded-xl p-2.5 text-xs text-slate-300">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL 2: SYSTEM & SAVE ARCHIVE (Export, Import, Two-Step Reset)
+       ======================================================================= -->
+  <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="tabletop-panel rounded-2xl max-w-md w-full p-6 shadow-2xl relative deal-anim">
+      <button onclick="closeSettingsModal()" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-obsidian-850 hover:bg-slate-800 text-slate-400 hover:text-white border border-slate-700 flex items-center justify-center transition">
+        ✕
+      </button>
+
+      <h3 class="font-display text-lg font-extrabold text-amber-50 mb-1">Chronicle & Save Archive</h3>
+      <p class="text-xs text-slate-400 mb-5">Your campaign saves automatically to local browser storage.</p>
+
+      <div class="space-y-3">
+        <button onclick="exportGameData()" class="w-full py-2.5 px-4 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 border border-brass-500/30 text-amber-50 text-xs font-semibold flex items-center justify-between transition">
+          <span>Export Campaign Scroll (.json)</span>
+          <span class="text-brass-300">↓</span>
+        </button>
+
+        <label class="w-full py-2.5 px-4 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 border border-brass-500/30 text-amber-50 text-xs font-semibold flex items-center justify-between transition cursor-pointer">
+          <span>Import Campaign Scroll (.json)</span>
+          <span class="text-emerald-400">↑</span>
+          <input type="file" accept=".json" onchange="importGameData(event)" class="hidden">
+        </label>
+
+        <div class="pt-3 border-t border-slate-800">
+          <button id="reset-trigger-btn" onclick="armResetButton()" class="w-full py-2.5 px-4 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/35 text-rose-300 text-xs font-semibold flex items-center justify-center gap-2 transition">
+            <span>Reset Campaign & Restore Starter Deck</span>
+          </button>
+          <div id="reset-confirm-box" class="hidden mt-2 p-3 rounded-xl bg-rose-950/70 border border-rose-500/40 text-center space-y-2">
+            <p class="text-xs text-rose-200 font-medium">Overwrite all current XP, levels, and cards with the starter deck?</p>
+            <div class="flex gap-2 justify-center">
+              <button onclick="confirmResetData()" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold">Yes, Reset</button>
+              <button onclick="cancelResetButton()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       APPLICATION SCRIPT: SVG CRESTS, WEB AUDIO SYNTH, STATE & GAME ENGINE
+       ======================================================================= -->
+  <script>
+    // =========================================================================
+    // 1. CUSTOM SVG CRESTS & MANA CRYSTALS
+    // =========================================================================
+    const CREST_SVGS = {
+      forge: `<svg viewBox="0 0 24 24" class="w-full h-full" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 11h14l2-4H7l-3 4z"/>
+        <path d="M7 11v3a3 3 0 0 0 3 3h4a3 3 0 0 0 3-3v-3"/>
+        <path d="M5 20h14"/><path d="M9 17v3"/><path d="M15 17v3"/>
+        <path d="M14 3l3 3"/><path d="M16 2l2 2"/>
+      </svg>`,
+      vitality: `<svg viewBox="0 0 24 24" class="w-full h-full" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10 3h4"/><path d="M12 3v3"/>
+        <path d="M8 6h8l2 4v8a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3v-8l2-4z"/>
+        <path d="M12 11c-1.8-1.8-4.5-.5-4.5 1.8 0 2.2 4.5 4.7 4.5 4.7s4.5-2.5 4.5-4.7c0-2.3-2.7-3.6-4.5-1.8z"/>
+      </svg>`,
+      aether: `<svg viewBox="0 0 24 24" class="w-full h-full" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="12 2 17 8 15 20 9 20 7 8 12 2"/>
+        <line x1="12" y1="2" x2="12" y2="20"/>
+        <line x1="7" y1="8" x2="17" y2="8"/>
+        <path d="M3 5l1.5 1.5M21 5l-1.5 1.5M4 15l1.5-1M20 15l-1.5-1"/>
+      </svg>`,
+      hearth: `<svg viewBox="0 0 24 24" class="w-full h-full" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 3h6"/><path d="M12 2v2"/>
+        <path d="M7 6h10l1 12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L7 6z"/>
+        <path d="M12 10c1.8 2 2.5 3.3 2.5 4.7a2.5 2.5 0 0 1-5 0c0-1.4.7-2.7 2.5-4.7z"/>
+      </svg>`
+    };
+
+    function renderManaCrystals(ap) {
+      let gems = '';
+      for (let i = 0; i < ap; i++) {
+        gems += `<svg class="w-3.5 h-3.5 mana-gem text-sky-300" viewBox="0 0 24 24" fill="currentColor">
+          <polygon points="12 2 19 9 12 22 5 9 12 2"/>
+        </svg>`;
+      }
+      return `<div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-sky-950/90 border border-sky-400/45 shadow-inner" title="${ap} Action Point${ap > 1 ? 's' : ''}">
+        ${gems}
+        <span class="text-[11px] font-extrabold text-sky-200 ml-0.5">${ap} AP</span>
+      </div>`;
+    }
+
+    // =========================================================================
+    // 2. PILLARS, RANKS & GAME CONSTANTS
+    // =========================================================================
+    const PILLARS = {
+      forge: {
+        id: 'forge',
+        name: 'Forge',
+        subtitle: 'Career, Deep Work & Finances',
+        hex: '#f59e0b',
+        cardBorder: 'rgba(245, 158, 11, 0.52)',
+        cardGlow: 'rgba(245, 158, 11, 0.24)',
+        textClass: 'text-amber-400',
+        bgClass: 'bg-amber-500/15',
+        borderClass: 'border-amber-500/40',
+        barClass: 'bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-300',
+        badgeClass: 'bg-amber-500/15 text-amber-200 border-amber-500/40'
+      },
+      vitality: {
+        id: 'vitality',
+        name: 'Vitality',
+        subtitle: 'Body & Environment',
+        hex: '#10b981',
+        cardBorder: 'rgba(16, 185, 129, 0.52)',
+        cardGlow: 'rgba(16, 185, 129, 0.24)',
+        textClass: 'text-emerald-400',
+        bgClass: 'bg-emerald-500/15',
+        borderClass: 'border-emerald-500/40',
+        barClass: 'bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-300',
+        badgeClass: 'bg-emerald-500/15 text-emerald-200 border-emerald-500/40'
+      },
+      aether: {
+        id: 'aether',
+        name: 'Aether',
+        subtitle: 'Mind, Creativity & Rest',
+        hex: '#a855f7',
+        cardBorder: 'rgba(168, 85, 247, 0.52)',
+        cardGlow: 'rgba(168, 85, 247, 0.26)',
+        textClass: 'text-purple-400',
+        bgClass: 'bg-purple-500/15',
+        borderClass: 'border-purple-500/40',
+        barClass: 'bg-gradient-to-r from-purple-600 via-violet-500 to-fuchsia-300',
+        badgeClass: 'bg-purple-500/15 text-purple-200 border-purple-500/40'
+      },
+      hearth: {
+        id: 'hearth',
+        name: 'Hearth',
+        subtitle: 'Relationships & Community',
+        hex: '#f43f5e',
+        cardBorder: 'rgba(244, 63, 94, 0.52)',
+        cardGlow: 'rgba(244, 63, 94, 0.24)',
+        textClass: 'text-rose-400',
+        bgClass: 'bg-rose-500/15',
+        borderClass: 'border-rose-500/40',
+        barClass: 'bg-gradient-to-r from-rose-600 via-rose-500 to-orange-300',
+        badgeClass: 'bg-rose-500/15 text-rose-200 border-rose-500/40'
+      }
+    };
+
+    const AP_TIERS = {
+      1: { label: 'Cantrip', baseXP: 15 },
+      2: { label: 'Standard', baseXP: 30 },
+      3: { label: 'Boss Encounter', baseXP: 50 }
+    };
+
+    const RANK_TITLES = [
+      'Novice Wanderer',
+      'Balanced Alchemist',
+      'Keeper of the Four Runes',
+      'Master of Equilibrium',
+      'Grand Archon of Time',
+      'Ascendant Paragon'
+    ];
+
+    const ANTI_GRIND_LEAD_THRESHOLD = 25;
+    const STORAGE_KEY = 'four_pillar_deck_save_v1';
+
+    // =========================================================================
+    // 3. WEB AUDIO API SYNTHESIZED SOUND ENGINE (Zero external audio files)
+    // =========================================================================
+    let audioCtx = null;
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playSound(type) {
+      if (!state.soundEnabled) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+
+      if (type === 'draw') {
+        // Tactile card whoosh / snap
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(190, now);
+        osc.frequency.exponentialRampToValueAtTime(520, now + 0.09);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.12);
+      } else if (type === 'complete') {
+        // Warm alchemical coin / XP chime
+        [523.25, 659.25, 783.99].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.055);
+          gain.gain.setValueAtTime(0.09, now + idx * 0.055);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.055 + 0.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.055);
+          osc.stop(now + idx * 0.055 + 0.36);
+        });
+      } else if (type === 'levelup') {
+        // Heroic brass/chime arpeggio fanfare
+        [440, 554.37, 659.25, 880, 1108.73].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+          gain.gain.setValueAtTime(0.12, now + idx * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.55);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.08);
+          osc.stop(now + idx * 0.08 + 0.56);
+        });
+      } else if (type === 'dice') {
+        // Wooden tabletop dice rattle
+        for (let i = 0; i < 5; i++) {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'square';
+          osc.frequency.setValueAtTime(140 + Math.random() * 140, now + i * 0.09);
+          gain.gain.setValueAtTime(0.05, now + i * 0.09);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.06);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.09);
+          osc.stop(now + i * 0.09 + 0.065);
+        }
+      }
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      saveState();
+      renderSoundToggle();
+      if (state.soundEnabled) playSound('draw');
+    }
+
+    // =========================================================================
+    // 4. PARTICLE & CONFETTI CELEBRATION ENGINE
+    // =========================================================================
+    const canvas = document.getElementById('celebration-canvas');
+    const ctx2d = canvas.getContext('2d');
+    let particles = [];
+    let animFrameId = null;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function launchCelebrationBurst(colors = ['#f5d076', '#f59e0b', '#10b981', '#a855f7', '#f43f5e']) {
+      const originX = window.innerWidth / 2;
+      const originY = window.innerHeight * 0.38;
+      for (let i = 0; i < 85; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 3 + Math.random() * 8;
+        particles.push({
+          x: originX,
+          y: originY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 3,
+          size: 4 + Math.random() * 5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          alpha: 1,
+          rotation: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 12
+        });
+      }
+      if (!animFrameId) updateParticles();
+    }
+
+    function updateParticles() {
+      ctx2d.clearRect(0, 0, canvas.width, canvas.height);
+      particles = particles.filter(p => p.alpha > 0.02);
+
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.22; // gravity
+        p.alpha *= 0.975;
+        p.rotation += p.vRot;
+
+        ctx2d.save();
+        ctx2d.globalAlpha = p.alpha;
+        ctx2d.translate(p.x, p.y);
+        ctx2d.rotate((p.rotation * Math.PI) / 180);
+        ctx2d.fillStyle = p.color;
+        ctx2d.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+        ctx2d.restore();
+      }
+
+      if (particles.length > 0) {
+        animFrameId = requestAnimationFrame(updateParticles);
+      } else {
+        animFrameId = null;
+      }
+    }
+
+    // =========================================================================
+    // 5. STATE MANAGEMENT & STARTER DECK
+    // =========================================================================
+    function getTodayDateString() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    }
+
+    function createDefaultState() {
+      return {
+        level: 1,
+        xp: {
+          forge: 35,
+          vitality: 15,
+          aether: 10,
+          hearth: 0
+        },
+        energyLevel: 2,
+        prioritizeLowest: true,
+        soundEnabled: true,
+        activeZoneTab: 'board',
+        pillarFilter: 'all',
+        dailyCombo: {
+          date: getTodayDateString(),
+          completedPillars: {
+            forge: true,
+            vitality: false,
+            aether: false,
+            hearth: false
+          }
+        },
+        activeHandIds: ['t6', 't5', 't4'],
+        lootTable: {
+          '1-2': '30 minutes of guilt-free Aether sanctuary (gaming, reading, or napping)',
+          '3-4': 'Alchemist’s Feast: Upgrade your next coffee, tea, or takeout meal',
+          '5': 'Scroll of Exemption: Skip any 1-AP chore tomorrow with zero guilt',
+          '6': 'Gold Sovereign: Add $15 into your Guilt-Free Fun Fund'
+        },
+        lootHistory: [],
+        tasks: [
+          { id: 't1', title: 'Clear 5 priority emails & organize today’s top note', note: 'Start with the oldest thread first.', pillar: 'forge', ap: 1, zone: 'board' },
+          { id: 't2', title: '45-minute deep work sprint on main project', note: 'Close all unrelated tabs before starting.', pillar: 'forge', ap: 2, zone: 'board' },
+          { id: 't3', title: 'Drink a full glass of water & 10-minute mobility stretch', note: 'Reset posture and loosen shoulders.', pillar: 'vitality', ap: 1, zone: 'board' },
+          { id: 't4', title: '30-minute workout or brisk outdoor walk', note: 'No podcasts required—just fresh air.', pillar: 'vitality', ap: 2, zone: 'board' },
+          { id: 't5', title: 'Read 15 pages of a book with phone in another room', note: 'Pure analog focus.', pillar: 'aether', ap: 1, zone: 'board' },
+          { id: 't6', title: 'Reply to two lingering friend or family messages', note: 'Keep it warm and unhurried.', pillar: 'hearth', ap: 1, zone: 'board' },
+          { id: 't7', title: 'Monthly budget reconciliation & pay upcoming bills', note: 'Boss Encounter: Claim 1d6 loot upon victory.', pillar: 'forge', ap: 3, zone: 'board' },
+
+          { id: 't8', title: 'Deep-clean bathroom & launder bath mats', note: 'Put on upbeat music to lower friction.', pillar: 'vitality', ap: 3, zone: 'vault' },
+          { id: 't9', title: 'Plan a weekend hangout or date night idea', note: 'Pick two options and send an invite.', pillar: 'hearth', ap: 2, zone: 'vault' },
+          { id: 't10', title: 'Sketch, journal, or tinker with a creative hobby (30m)', note: 'Zero expectation of productivity.', pillar: 'aether', ap: 2, zone: 'vault' },
+          { id: 't11', title: 'Call a relative just to catch up for 15 minutes', note: 'Best done during an evening stroll.', pillar: 'hearth', ap: 2, zone: 'vault' },
+          { id: 't12', title: 'Prep healthy lunches for the next 3 days', note: 'Future you will thank you.', pillar: 'vitality', ap: 3, zone: 'vault' }
+        ]
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultState();
+        const parsed = JSON.parse(raw);
+
+        // Migrate cleanly if coming from earlier version
+        if (typeof parsed.soundEnabled === 'undefined') parsed.soundEnabled = true;
+        if (Array.isArray(parsed.tasks)) {
+          parsed.tasks = parsed.tasks.map(t => ({ note: '', ...t }));
+        }
+
+        const today = getTodayDateString();
+        if (!parsed.dailyCombo || parsed.dailyCombo.date !== today) {
+          parsed.dailyCombo = {
+            date: today,
+            completedPillars: { forge: false, vitality: false, aether: false, hearth: false }
+          };
+        }
+        return parsed;
+      } catch (e) {
+        return createDefaultState();
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('Could not save campaign to browser storage.', 'rose');
+      }
+    }
+
+    // =========================================================================
+    // 6. CORE RPG PROGRESSION & ANTI-GRIND CALCULATIONS
+    // =========================================================================
+    function getLevelThreshold(level) {
+      return 100 + (level - 1) * 50;
+    }
+
+    function getLowestPillarXP() {
+      return Math.min(...Object.values(state.xp));
+    }
+
+    function getLowestPillars() {
+      const minXP = getLowestPillarXP();
+      return Object.keys(PILLARS).filter(key => state.xp[key] === minXP);
+    }
+
+    function isPillarFatigued(pillarKey) {
+      return (state.xp[pillarKey] - getLowestPillarXP()) >= ANTI_GRIND_LEAD_THRESHOLD;
+    }
+
+    function isDailyComboActive() {
+      const c = state.dailyCombo.completedPillars;
+      return c.forge && c.vitality && c.aether && c.hearth;
+    }
+
+    function calculateTaskXP(task) {
+      const base = AP_TIERS[task.ap].baseXP;
+      const fatigued = isPillarFatigued(task.pillar);
+      let multiplier = fatigued ? 0.5 : 1.0;
+
+      const comboAlreadyActive = isDailyComboActive();
+      const simulated = { ...state.dailyCombo.completedPillars, [task.pillar]: true };
+      const willHaveCombo = simulated.forge && simulated.vitality && simulated.aether && simulated.hearth;
+
+      if (comboAlreadyActive || willHaveCombo) {
+        multiplier *= 1.25;
+      }
+
+      return {
+        finalXP: Math.round(base * multiplier),
+        fatigued,
+        comboBonus: (comboAlreadyActive || willHaveCombo)
+      };
+    }
+
+    function checkAndApplyLevelUp() {
+      const threshold = getLevelThreshold(state.level);
+      const allReached = Object.keys(PILLARS).every(k => state.xp[k] >= threshold);
+      if (allReached) {
+        state.level += 1;
+        const newTitle = RANK_TITLES[Math.min(state.level - 1, RANK_TITLES.length - 1)];
+        playSound('levelup');
+        launchCelebrationBurst(['#f5d076', '#fbbf24', '#34d399', '#c084fc', '#fb7185']);
+        showToast(`ASCENSION! You reached Level ${state.level}: ${newTitle}!`, 'amber');
+      }
+    }
+
+    // =========================================================================
+    // 7. PLAYER INTERACTIONS (Draw, Complete, Scribe, Edit, Move, Delete)
+    // =========================================================================
+    function setEnergyLevel(ap) {
+      state.energyLevel = ap;
+      playSound('draw');
+      saveState();
+      renderAll();
+    }
+
+    function togglePrioritizeLowest(checked) {
+      state.prioritizeLowest = checked;
+      saveState();
+    }
+
+    function drawHandOfThree() {
+      const eligible = state.tasks.filter(t => t.zone === 'board' && t.ap <= state.energyLevel);
+
+      if (eligible.length === 0) {
+        state.activeHandIds = [];
+        saveState();
+        renderActiveHand();
+        showToast(`No ${state.energyLevel}-AP or lower cards on your Active Board. Promote cards from your Fog Vault!`, 'amber');
+        return;
+      }
+
+      let pool = [...eligible];
+      let chosen = [];
+
+      if (state.prioritizeLowest) {
+        const sortedPillars = Object.keys(PILLARS).sort((a, b) => state.xp[a] - state.xp[b]);
+        for (const pillarKey of sortedPillars) {
+          if (chosen.length >= 3) break;
+          const matches = pool.filter(t => t.pillar === pillarKey);
+          if (matches.length > 0) {
+            const pick = matches[Math.floor(Math.random() * matches.length)];
+            chosen.push(pick);
+            pool = pool.filter(t => t.id !== pick.id);
+          }
+        }
+      }
+
+      while (chosen.length < 3 && pool.length > 0) {
+        const idx = Math.floor(Math.random() * pool.length);
+        chosen.push(pool[idx]);
+        pool.splice(idx, 1);
+      }
+
+      state.activeHandIds = chosen.map(t => t.id);
+      playSound('draw');
+      saveState();
+      renderAll();
+    }
+
+    function completeQuest(taskId, event) {
+      const idx = state.tasks.findIndex(t => t.id === taskId);
+      if (idx === -1) return;
+      const task = state.tasks[idx];
+
+      const { finalXP, fatigued } = calculateTaskXP(task);
+      state.xp[task.pillar] += finalXP;
+
+      const wasCombo = isDailyComboActive();
+      state.dailyCombo.completedPillars[task.pillar] = true;
+      const nowCombo = isDailyComboActive();
+
+      playSound('complete');
+      spawnFloatingXP(
+        event ? event.clientX : window.innerWidth / 2,
+        event ? event.clientY : window.innerHeight / 2,
+        `+${finalXP} ${PILLARS[task.pillar].name} XP`,
+        PILLARS[task.pillar].textClass
+      );
+
+      state.tasks.splice(idx, 1);
+      state.activeHandIds = state.activeHandIds.filter(id => id !== taskId);
+
+      if (!wasCombo && nowCombo) {
+        launchCelebrationBurst(['#f5d076', '#fbbf24', '#fde68a']);
+        showToast('BALANCED DAY AMULET LIT! +25% XP across all pillars today!', 'emerald');
+      } else if (fatigued) {
+        showToast(`Victory: +${finalXP} XP (50% Fatigue applied—restore balance to other pillars!)`, 'amber');
+      } else {
+        showToast(`Quest Complete: +${finalXP} ${PILLARS[task.pillar].name} XP!`, 'emerald');
+      }
+
+      checkAndApplyLevelUp();
+
+      if (task.ap === 3) {
+        launchCelebrationBurst([PILLARS[task.pillar].hex, '#f5d076', '#38bdf8']);
+        openLootModal(true, task.title);
+      }
+
+      saveState();
+      renderAll();
+    }
+
+    function handleSaveQuest(e) {
+      e.preventDefault();
+      const titleInput = document.getElementById('quest-title');
+      const noteInput = document.getElementById('quest-note');
+      const editId = document.getElementById('edit-quest-id').value;
+
+      const title = titleInput.value.trim();
+      const note = noteInput.value.trim();
+      if (!title) return;
+
+      const pillar = document.querySelector('input[name="quest-pillar"]:checked').value;
+      const ap = parseInt(document.querySelector('input[name="quest-ap"]:checked').value, 10);
+      const zone = document.querySelector('input[name="quest-zone"]:checked').value;
+
+      if (editId) {
+        const existing = state.tasks.find(t => t.id === editId);
+        if (existing) {
+          existing.title = title;
+          existing.note = note;
+          existing.pillar = pillar;
+          existing.ap = ap;
+          existing.zone = zone;
+          if (zone === 'vault') {
+            state.activeHandIds = state.activeHandIds.filter(id => id !== editId);
+          }
+        }
+        cancelEditQuest();
+        showToast(`Updated card "${title}".`, 'sky');
+      } else {
+        const newTask = {
+          id: 't_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6),
+          title,
+          note,
+          pillar,
+          ap,
+          zone
+        };
+        state.tasks.unshift(newTask);
+        titleInput.value = '';
+        noteInput.value = '';
+        showToast(`Scribed "${title}" into ${zone === 'board' ? 'Active Quest Board' : 'Fog of War Vault'}.`, 'sky');
+      }
+
+      playSound('draw');
+      saveState();
+      renderAll();
+    }
+
+    function startEditQuest(taskId) {
+      const task = state.tasks.find(t => t.id === taskId);
+      if (!task) return;
+
+      document.getElementById('edit-quest-id').value = task.id;
+      document.getElementById('quest-title').value = task.title;
+      document.getElementById('quest-note').value = task.note || '';
+
+      document.querySelector(`input[name="quest-pillar"][value="${task.pillar}"]`).checked = true;
+      document.querySelector(`input[name="quest-ap"][value="${task.ap}"]`).checked = true;
+      document.querySelector(`input[name="quest-zone"][value="${task.zone}"]`).checked = true;
+
+      document.getElementById('form-heading').textContent = 'Reforge Quest Card';
+      document.getElementById('submit-quest-btn').innerHTML = '<span>Save Card Changes</span>';
+      document.getElementById('cancel-edit-btn').classList.remove('hidden');
+      document.getElementById('quest-title').focus();
+    }
+
+    function cancelEditQuest() {
+      document.getElementById('edit-quest-id').value = '';
+      document.getElementById('quest-title').value = '';
+      document.getElementById('quest-note').value = '';
+      document.getElementById('form-heading').textContent = 'Scribe a Quest Card';
+      document.getElementById('submit-quest-btn').innerHTML = '<span>+ Forge Card into Deck</span>';
+      document.getElementById('cancel-edit-btn').classList.add('hidden');
+    }
+
+    function toggleTaskZone(taskId) {
+      const task = state.tasks.find(t => t.id === taskId);
+      if (!task) return;
+      task.zone = task.zone === 'board' ? 'vault' : 'board';
+      if (task.zone === 'vault') {
+        state.activeHandIds = state.activeHandIds.filter(id => id !== taskId);
+      }
+      playSound('draw');
+      saveState();
+      renderAll();
+    }
+
+    function deleteTask(taskId) {
+      state.tasks = state.tasks.filter(t => t.id !== taskId);
+      state.activeHandIds = state.activeHandIds.filter(id => id !== taskId);
+      if (document.getElementById('edit-quest-id').value === taskId) {
+        cancelEditQuest();
+      }
+      saveState();
+      renderAll();
+    }
+
+    function switchZoneTab(zone) {
+      state.activeZoneTab = zone;
+      saveState();
+      renderQuestBoard();
+    }
+
+    function setPillarFilter(filter) {
+      state.pillarFilter = filter;
+      saveState();
+      renderQuestBoard();
+    }
+
+    // =========================================================================
+    // 8. 3D BOSS ENCOUNTER LOOT ROLLER
+    // =========================================================================
+    function openLootModal(isBossTrigger = false, bossTitle = '') {
+      const modal = document.getElementById('loot-modal');
+      const titleEl = document.getElementById('loot-modal-title');
+      const subEl = document.getElementById('loot-modal-subtitle');
+      const diceEl = document.getElementById('dice-display');
+      const rewardTextEl = document.getElementById('rolled-reward-text');
+
+      if (isBossTrigger) {
+        titleEl.textContent = 'Boss Encounter Vanquished!';
+        subEl.textContent = `Defeated "${bossTitle}". Cast 1d6 to claim your reward!`;
+        diceEl.textContent = '?';
+        rewardTextEl.textContent = 'Cast the 1d6 Fate Die below!';
+      } else {
+        titleEl.textContent = 'Boss Encounter Loot Chest';
+        subEl.textContent = '3-AP Boss Encounters grant a roll on this custom reward table.';
+        diceEl.textContent = 'd6';
+        rewardTextEl.textContent = 'Complete any 3-AP Boss Quest to earn a free cast.';
+      }
+
+      renderLootTableInputs();
+      renderLootHistory();
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLootModal() {
+      const modal = document.getElementById('loot-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function rollLootDie() {
+      const diceEl = document.getElementById('dice-display');
+      const rewardTextEl = document.getElementById('rolled-reward-text');
+      const rollBtn = document.getElementById('roll-dice-btn');
+
+      rollBtn.disabled = true;
+      diceEl.classList.add('dice-tumbling');
+      rewardTextEl.textContent = 'Tumbling across the felt...';
+      playSound('dice');
+
+      setTimeout(() => {
+        diceEl.classList.remove('dice-tumbling');
+        rollBtn.disabled = false;
+
+        const roll = Math.floor(Math.random() * 6) + 1;
+        diceEl.textContent = roll;
+        playSound('complete');
+
+        let bucket = '1-2';
+        if (roll === 3 || roll === 4) bucket = '3-4';
+        else if (roll === 5) bucket = '5';
+        else if (roll === 6) bucket = '6';
+
+        const reward = state.lootTable[bucket];
+        rewardTextEl.innerHTML = `<span class="text-brass-300 font-display font-bold">Rolled ${roll}:</span> ${escapeHTML(reward)}`;
+
+        state.lootHistory.unshift({
+          roll,
+          reward,
+          date: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        });
+        if (state.lootHistory.length > 25) state.lootHistory.pop();
+
+        saveState();
+        renderHeader();
+        renderLootHistory();
+      }, 650);
+    }
+
+    function renderLootTableInputs() {
+      const container = document.getElementById('loot-table-inputs');
+      const buckets = [
+        { key: '1-2', label: 'Roll 1–2' },
+        { key: '3-4', label: 'Roll 3–4' },
+        { key: '5', label: 'Roll 5' },
+        { key: '6', label: 'Roll 6' }
+      ];
+
+      container.innerHTML = buckets.map(b => `
+        <div class="flex items-center gap-2">
+          <span class="w-16 shrink-0 font-display font-bold text-brass-300 bg-obsidian-950 border border-brass-500/30 rounded-lg py-1.5 text-center">${b.label}</span>
+          <input type="text" data-loot-bucket="${b.key}" value="${escapeHTML(state.lootTable[b.key])}"
+            class="w-full px-2.5 py-1.5 rounded-lg bg-obsidian-950 border border-slate-800 text-amber-50 focus:outline-none focus:border-brass-400/70">
+        </div>
+      `).join('');
+    }
+
+    function saveCustomLootTable() {
+      document.querySelectorAll('[data-loot-bucket]').forEach(input => {
+        const key = input.getAttribute('data-loot-bucket');
+        if (input.value.trim()) {
+          state.lootTable[key] = input.value.trim();
+        }
+      });
+      saveState();
+      showToast('Custom 1d6 loot table saved!', 'amber');
+    }
+
+    function renderLootHistory() {
+      const list = document.getElementById('loot-history-list');
+      if (state.lootHistory.length === 0) {
+        list.innerHTML = `<p class="text-slate-500 italic text-center py-2">No Boss Loot claimed yet. Slay a 3-AP Boss card!</p>`;
+        return;
+      }
+      list.innerHTML = state.lootHistory.map(item => `
+        <div class="flex items-start justify-between gap-2 border-b border-slate-800/70 pb-1.5 last:border-none last:pb-0">
+          <div>
+            <span class="inline-block px-1.5 py-0.5 rounded bg-amber-500/20 text-brass-300 font-bold mr-1.5">d6: ${item.roll}</span>
+            <span>${escapeHTML(item.reward)}</span>
+          </div>
+          <span class="text-[10px] text-slate-500 shrink-0">${item.date}</span>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 9. SYSTEM SETTINGS (Export / Import / Two-Step Reset)
+    // =========================================================================
+    function openSettingsModal() {
+      cancelResetButton();
+      const modal = document.getElementById('settings-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSettingsModal() {
+      const modal = document.getElementById('settings-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function exportGameData() {
+      const dataStr = JSON.stringify(state, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `four-pillar-deck-chronicle-${getTodayDateString()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Campaign scroll exported (.json)!', 'sky');
+    }
+
+    function importGameData(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (!imported.xp || !Array.isArray(imported.tasks)) {
+            throw new Error('Invalid save file');
+          }
+          state = imported;
+          saveState();
+          renderAll();
+          closeSettingsModal();
+          showToast('Campaign chronicle restored!', 'emerald');
+        } catch (err) {
+          showToast('Invalid JSON scroll file.', 'rose');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function armResetButton() {
+      document.getElementById('reset-trigger-btn').classList.add('hidden');
+      document.getElementById('reset-confirm-box').classList.remove('hidden');
+    }
+
+    function cancelResetButton() {
+      document.getElementById('reset-trigger-btn').classList.remove('hidden');
+      document.getElementById('reset-confirm-box').classList.add('hidden');
+    }
+
+    function confirmResetData() {
+      state = createDefaultState();
+      saveState();
+      renderAll();
+      closeSettingsModal();
+      showToast('Campaign reset & starter deck restored.', 'amber');
+    }
+
+    // =========================================================================
+    // 10. UI RENDERING FUNCTIONS
+    // =========================================================================
+    function renderAll() {
+      renderFormIcons();
+      renderSoundToggle();
+      renderHeader();
+      renderPillars();
+      renderEnergyControls();
+      renderActiveHand();
+      renderQuestBoard();
+    }
+
+    function renderFormIcons() {
+      Object.keys(PILLARS).forEach(k => {
+        const slot = document.getElementById(`form-icon-${k}`);
+        if (slot) slot.innerHTML = CREST_SVGS[k];
+      });
+    }
+
+    function renderSoundToggle() {
+      const iconSlot = document.getElementById('sound-icon-slot');
+      const label = document.getElementById('sound-label');
+      if (state.soundEnabled) {
+        iconSlot.innerHTML = `<svg class="w-4 h-4 text-brass-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`;
+        label.textContent = 'SFX On';
+      } else {
+        iconSlot.innerHTML = `<svg class="w-4 h-4 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`;
+        label.textContent = 'Muted';
+      }
+    }
+
+    function renderHeader() {
+      document.getElementById('char-level').textContent = state.level;
+      document.getElementById('char-rank-title').textContent =
+        RANK_TITLES[Math.min(state.level - 1, RANK_TITLES.length - 1)];
+
+      const threshold = getLevelThreshold(state.level);
+      document.getElementById('level-threshold-display').textContent = `${threshold} XP`;
+
+      const totalXP = Object.values(state.xp).reduce((sum, val) => sum + val, 0);
+      document.getElementById('total-xp-display').textContent = `${totalXP.toLocaleString()} XP`;
+
+      // Balanced Day Amulet & 4 Runes
+      const comboCount = Object.values(state.dailyCombo.completedPillars).filter(Boolean).length;
+      const comboBadge = document.getElementById('combo-status-badge');
+      const amuletBox = document.getElementById('balanced-amulet-box');
+
+      if (comboCount === 4) {
+        comboBadge.textContent = 'IGNITED (+25% XP)';
+        comboBadge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-400/20 text-brass-300 border border-brass-400/50';
+        amuletBox.classList.add('border-brass-300/70', 'shadow-[0_0_24px_rgba(226,177,76,0.2)]');
+      } else {
+        comboBadge.textContent = `${comboCount}/4 Runes Lit`;
+        comboBadge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-800/90 text-slate-400 border border-slate-700';
+        amuletBox.classList.remove('border-brass-300/70', 'shadow-[0_0_24px_rgba(226,177,76,0.2)]');
+      }
+
+      const pipsContainer = document.getElementById('daily-combo-pips');
+      pipsContainer.innerHTML = Object.values(PILLARS).map(p => {
+        const done = state.dailyCombo.completedPillars[p.id];
+        return `
+          <div title="${p.name} Rune: ${done ? 'Ignited today!' : 'Unlit — complete 1 quest today'}"
+            style="${done ? `box-shadow: 0 0 14px ${p.cardGlow};` : ''}"
+            class="w-9 h-9 rounded-xl p-2 flex items-center justify-center border transition-all duration-300 ${
+              done
+                ? `${p.bgClass} ${p.borderClass} ${p.textClass} scale-105`
+                : 'bg-obsidian-900 border-slate-800 text-slate-600'
+            }">
+            ${CREST_SVGS[p.id]}
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('loot-count-badge').textContent = state.lootHistory.length;
+    }
+
+    function renderPillars() {
+      const grid = document.getElementById('pillars-grid');
+      const threshold = getLevelThreshold(state.level);
+      const lowestPillars = getLowestPillars();
+
+      grid.innerHTML = Object.values(PILLARS).map(p => {
+        const currentXP = state.xp[p.id];
+        const prevThreshold = state.level === 1 ? 0 : getLevelThreshold(state.level - 1);
+        const levelSpan = threshold - prevThreshold;
+        const progressInLevel = Math.max(0, currentXP - prevThreshold);
+        const pct = Math.min(100, Math.round((progressInLevel / levelSpan) * 100));
+
+        const fatigued = isPillarFatigued(p.id);
+        const isLowest = lowestPillars.includes(p.id) && !fatigued;
+
+        return `
+          <div style="--card-border: ${fatigued ? 'rgba(245, 158, 11, 0.55)' : p.cardBorder}; --card-glow: ${p.cardGlow};"
+            class="tabletop-panel rounded-2xl p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden transition hover:border-brass-400/50">
+            
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-3">
+                  <div class="w-11 h-11 p-2 rounded-xl ${p.bgClass} border ${p.borderClass} flex items-center justify-center ${p.textClass} shadow-inner">
+                    ${CREST_SVGS[p.id]}
+                  </div>
+                  <div>
+                    <h3 class="font-display font-extrabold text-amber-50 text-base tracking-wide leading-tight">${p.name}</h3>
+                    <p class="text-[11px] text-slate-400 mt-0.5">${p.subtitle}</p>
+                  </div>
+                </div>
+
+                ${fatigued ? `
+                  <span title="This pillar is ${ANTI_GRIND_LEAD_THRESHOLD}+ XP ahead of your lowest pillar. Earns 50% XP until balanced."
+                    class="fatigue-badge px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/50 shrink-0">
+                    Fatigue (-50% XP)
+                  </span>
+                ` : isLowest ? `
+                  <span title="Lowest stat! Prioritized for balanced leveling."
+                    class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-sky-500/15 text-sky-300 border border-sky-500/35 shrink-0">
+                    Seek Balance
+                  </span>
+                ` : ''}
+              </div>
+            </div>
+
+            <div class="mt-4">
+              <div class="flex items-baseline justify-between text-xs mb-1.5">
+                <span class="font-extrabold ${p.textClass}">${currentXP} XP</span>
+                <span class="text-slate-400 text-[11px]">Ascend: ${threshold} XP</span>
+              </div>
+              <div class="w-full h-2.5 bg-obsidian-950 rounded-full overflow-hidden border border-slate-800/90 p-0.5">
+                <div class="h-full ${p.barClass} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderEnergyControls() {
+      [1, 2, 3].forEach(level => {
+        const btn = document.getElementById(`energy-btn-${level}`);
+        if (state.energyLevel === level) {
+          btn.className = 'energy-btn px-3 py-2 rounded-lg text-xs font-bold bg-obsidian-800 text-amber-50 border border-brass-400/50 shadow-sm flex items-center gap-1.5 transition';
+        } else {
+          btn.className = 'energy-btn px-3 py-2 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 border border-transparent flex items-center gap-1.5 transition';
+        }
+      });
+
+      document.getElementById('prioritize-lowest-toggle').checked = state.prioritizeLowest;
+      document.getElementById('draw-btn-label').textContent =
+        state.activeHandIds.length > 0 ? 'Redraw Hand of 3' : 'Draw Hand of 3';
+    }
+
+    function renderActiveHand() {
+      const container = document.getElementById('active-hand-container');
+      const handTasks = state.activeHandIds
+        .map(id => state.tasks.find(t => t.id === id))
+        .filter(Boolean);
+
+      if (handTasks.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full flex flex-col items-center justify-center text-center py-12 px-4 border-2 border-dashed border-brass-500/25 rounded-2xl bg-obsidian-950/40">
+            <div class="w-12 h-12 rounded-2xl bg-obsidian-900 border border-brass-500/30 flex items-center justify-center text-brass-300 mb-3">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="4" width="13" height="17" rx="2"/><path d="M8 2h11a2 2 0 0 1 2 2v15"/>
+              </svg>
+            </div>
+            <p class="font-display text-base font-bold text-amber-50">The Table Awaits Your Draw</p>
+            <p class="text-xs text-slate-400 max-w-md mt-1">
+              Select your energy pool above and draw your <span class="text-brass-300 font-semibold">Hand of 3</span> to cut through choice overload.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = handTasks.map((task, idx) => {
+        const p = PILLARS[task.pillar];
+        const { finalXP, fatigued, comboBonus } = calculateTaskXP(task);
+
+        return `
+          <article style="--card-border: ${p.cardBorder}; --card-glow: ${p.cardGlow}; animation-delay: ${idx * 85}ms;"
+            class="rpg-card deal-anim hand-fan-${idx} rounded-2xl p-5 flex flex-col justify-between">
+            
+            <div>
+              <!-- Top-Left AP Mana Crystals & Top-Right Pillar Crest -->
+              <div class="flex items-center justify-between gap-2 mb-3.5">
+                ${renderManaCrystals(task.ap)}
+
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-display font-bold border ${p.badgeClass}">
+                  <span class="w-3.5 h-3.5">${CREST_SVGS[p.id]}</span>
+                  ${p.name}
+                </span>
+              </div>
+
+              <!-- Decorative Alchemist Divider -->
+              <div class="flex items-center gap-2 mb-3 opacity-60">
+                <div class="h-px flex-1 bg-gradient-to-r from-transparent via-brass-400/50 to-transparent"></div>
+                <span class="text-[9px] uppercase tracking-widest font-bold text-brass-300">${AP_TIERS[task.ap].label}</span>
+                <div class="h-px flex-1 bg-gradient-to-r from-transparent via-brass-400/50 to-transparent"></div>
+              </div>
+
+              <!-- Bold Quest Title -->
+              <h4 class="text-base font-bold text-amber-50 leading-snug">
+                ${escapeHTML(task.title)}
+              </h4>
+
+              <!-- Optional Flavor / Note Text -->
+              ${task.note ? `
+                <p class="text-xs text-slate-400 italic mt-2 leading-relaxed">
+                  “${escapeHTML(task.note)}”
+                </p>
+              ` : ''}
+            </div>
+
+            <!-- Card Footer: XP Reward Preview & Tactile Complete Button -->
+            <div class="mt-6 pt-3.5 border-t border-brass-500/20 flex items-center justify-between gap-2">
+              <div class="text-xs">
+                <span class="font-display font-extrabold text-sm ${fatigued ? 'text-amber-400' : 'text-emerald-300'}">+${finalXP} XP</span>
+                ${fatigued ? `<span class="block text-[10px] text-amber-400 font-semibold">Fatigue (-50%)</span>` : ''}
+                ${!fatigued && comboBonus ? `<span class="block text-[10px] text-brass-300 font-semibold">Amulet (+25%)</span>` : ''}
+                ${task.ap === 3 ? `<span class="block text-[10px] text-amber-300 font-bold">+ 1d6 Boss Loot</span>` : ''}
+              </div>
+
+              <button onclick="completeQuest('${task.id}', event)"
+                class="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-obsidian-950 font-display font-extrabold text-xs tracking-wide shadow-[0_4px_15px_rgba(16,185,129,0.3)] transition transform active:scale-95 flex items-center gap-1.5">
+                <span>✓ Complete Quest</span>
+              </button>
+            </div>
+
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderQuestBoard() {
+      const boardTasks = state.tasks.filter(t => t.zone === 'board');
+      const vaultTasks = state.tasks.filter(t => t.zone === 'vault');
+
+      document.getElementById('board-count-pill').textContent = boardTasks.length;
+      document.getElementById('vault-count-pill').textContent = vaultTasks.length;
+
+      const tabBoard = document.getElementById('tab-board');
+      const tabVault = document.getElementById('tab-vault');
+      if (state.activeZoneTab === 'board') {
+        tabBoard.className = 'px-3.5 py-2 rounded-lg text-xs font-bold bg-obsidian-800 text-amber-50 border border-brass-400/40 shadow-sm flex items-center gap-2 transition';
+        tabVault.className = 'px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 flex items-center gap-2 transition';
+      } else {
+        tabVault.className = 'px-3.5 py-2 rounded-lg text-xs font-bold bg-obsidian-800 text-amber-50 border border-brass-400/40 shadow-sm flex items-center gap-2 transition';
+        tabBoard.className = 'px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 flex items-center gap-2 transition';
+      }
+
+      ['all', 'forge', 'vitality', 'aether', 'hearth'].forEach(f => {
+        const btn = document.getElementById(`filter-${f}`);
+        if (state.pillarFilter === f) {
+          btn.className = 'filter-pill px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-500/20 text-brass-300 border border-brass-400/50 transition';
+        } else {
+          btn.className = 'filter-pill px-2.5 py-1 rounded-lg text-[11px] font-medium bg-obsidian-950 text-slate-400 border border-slate-800 hover:text-slate-200 transition';
+        }
+      });
+
+      const banner = document.getElementById('zone-guidance-banner');
+      if (state.activeZoneTab === 'board') {
+        const overRecommended = boardTasks.length > 8;
+        banner.innerHTML = `
+          <span>
+            <strong class="text-emerald-300">Active Quest Board:</strong> Cards here are eligible for your Hand of 3 draw. Keep 6–8 cards active to stay focused.
+          </span>
+          ${overRecommended ? `<span class="text-amber-300 font-bold shrink-0">${boardTasks.length} cards (Consider shelving extras)</span>` : ''}
+        `;
+      } else {
+        banner.innerHTML = `
+          <span>
+            <strong class="text-slate-200">Fog of War Vault:</strong> Backlog quests stored out of sight so your table stays calm. Promote cards to your Board anytime.
+          </span>
+        `;
+      }
+
+      let visibleTasks = state.tasks.filter(t => t.zone === state.activeZoneTab);
+      if (state.pillarFilter !== 'all') {
+        visibleTasks = visibleTasks.filter(t => t.pillar === state.pillarFilter);
+      }
+
+      const listContainer = document.getElementById('quest-list-container');
+      if (visibleTasks.length === 0) {
+        listContainer.innerHTML = `
+          <div class="col-span-full text-center py-10 text-slate-500 text-xs">
+            No cards in this view. Scribe a new quest card or switch filters.
+          </div>
+        `;
+        return;
+      }
+
+      listContainer.innerHTML = visibleTasks.map(task => {
+        const p = PILLARS[task.pillar];
+        const inHand = state.activeHandIds.includes(task.id);
+
+        return `
+          <div style="--card-border: ${inHand ? 'rgba(245, 208, 118, 0.7)' : p.cardBorder}; --card-glow: ${p.cardGlow};"
+            class="rpg-card rounded-xl p-4 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[10px] font-display font-bold border ${p.badgeClass}">
+                  <span class="w-3 h-3">${CREST_SVGS[p.id]}</span> ${p.name}
+                </span>
+                <div class="flex items-center gap-1.5">
+                  ${inHand ? `<span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-brass-300 border border-brass-400/40 text-[10px] font-bold">In Hand</span>` : ''}
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-sky-950/90 text-sky-200 border border-sky-400/40">
+                    ${task.ap} AP
+                  </span>
+                </div>
+              </div>
+              <p class="text-xs sm:text-sm font-bold text-amber-50 leading-snug">${escapeHTML(task.title)}</p>
+              ${task.note ? `<p class="text-[11px] text-slate-400 italic mt-1">“${escapeHTML(task.note)}”</p>` : ''}
+            </div>
+
+            <div class="flex items-center justify-between pt-2.5 border-t border-brass-500/15">
+              <div class="flex items-center gap-1.5">
+                <button onclick="toggleTaskZone('${task.id}')"
+                  class="px-2.5 py-1 rounded-lg bg-obsidian-950 hover:bg-obsidian-800 text-slate-300 text-[11px] font-semibold border border-slate-800 transition"
+                  title="${task.zone === 'board' ? 'Send to Fog of War Vault' : 'Move to Active Quest Board'}">
+                  ${task.zone === 'board' ? 'Send to Vault' : 'Move to Board'}
+                </button>
+                <button onclick="startEditQuest('${task.id}')"
+                  class="px-2 py-1 rounded-lg bg-obsidian-950 hover:bg-obsidian-800 text-slate-400 hover:text-brass-300 text-[11px] border border-slate-800 transition"
+                  title="Edit Card">
+                  ✎
+                </button>
+                <button onclick="deleteTask('${task.id}')"
+                  class="px-2 py-1 rounded-lg bg-obsidian-950 hover:bg-rose-950/60 text-slate-500 hover:text-rose-400 text-[11px] border border-slate-800 transition"
+                  title="Discard Card">
+                  ✕
+                </button>
+              </div>
+
+              <button onclick="completeQuest('${task.id}', event)"
+                class="px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500 text-emerald-300 hover:text-obsidian-950 font-bold text-[11px] border border-emerald-500/35 transition">
+                ✓ Done
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 11. VISUAL FEEDBACK HELPERS (Toasts, Floating +XP, HTML Escaping)
+    // =========================================================================
+    function showToast(message, tone = 'slate') {
+      const container = document.getElementById('toast-container');
+      const toneStyles = {
+        emerald: 'bg-obsidian-900 border-emerald-500/60 text-emerald-200',
+        amber: 'bg-obsidian-900 border-brass-400/60 text-amber-100',
+        rose: 'bg-obsidian-900 border-rose-500/60 text-rose-200',
+        sky: 'bg-obsidian-900 border-sky-500/60 text-sky-200',
+        slate: 'bg-obsidian-900 border-brass-500/40 text-amber-50'
+      };
+
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-2xl text-xs font-semibold flex items-center justify-between gap-3 deal-anim ${toneStyles[tone] || toneStyles.slate}`;
+      toast.innerHTML = `
+        <span>${escapeHTML(message)}</span>
+        <button onclick="this.parentElement.remove()" class="text-slate-400 hover:text-white">✕</button>
+      `;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 4200);
+    }
+
+    function spawnFloatingXP(x, y, text, colorClass) {
+      const el = document.createElement('div');
+      el.className = `xp-floater text-base sm:text-lg ${colorClass}`;
+      el.style.left = `${Math.min(window.innerWidth - 180, Math.max(20, x - 50))}px`;
+      el.style.top = `${Math.max(30, y - 24)}px`;
+      el.textContent = text;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 1250);
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // =========================================================================
+    // 12. INITIALIZE TABLETOP ON LOAD
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+    });
+  </script>
+</body>
+</html>
